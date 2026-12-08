@@ -25,9 +25,15 @@ CASES = [
     ("Đáp số: 12\nĐáp số: 12", "12", False),
     ("   Đáp số: 12", "12", False),
     ("Đáp số: 12  ", "12", False),
+    ("Đáp số: \\boxed{125}", "125", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Định dạng LaTeX \\boxed{...} sau nhãn Đáp số: khiến weak_verifier trích được số đúng dù vi phạm hợp đồng C1.",
+    "text": "Đáp số: \\boxed{125}",
+    "answer": "125",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
